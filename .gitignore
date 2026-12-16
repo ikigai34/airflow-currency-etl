@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments & env files
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Testing & linters
+.pytest_cache/
+.coverage
+.ruff_cache/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Airflow logs / local runtime artifacts
+logs/
