@@ -1,24 +1,30 @@
-.env
-.env.local
+from typing import Any
+import requests
 
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
+COINGECKO_SIMPLE_PRICE_URL = "https://api.coingecko.com/api/v3/simple/price"
 
-node_modules/
-.next/
-out/
-build/
-*.tsbuildinfo
+def fetch_prices(
+        asset_ids: List[str],
+        vs_currency: str = "usd",
+        timeout_seconds: int = 10,
+) -> dict[str, Any]:
+    if not asset_ids:
+        raise ValueError("asset_ids cannot be empty")
 
-.idea/
-.vscode/
-Thumbs.db
-.DS_Store
+    params = {
+        "ids": ",".join(asset_ids),
+        "vs_currencies": vs_currency.lower(),
+        "include_last_updated_at": "true",
+    }
 
-uploads/
-backend/uploads/
+    response = requests.get(
+        COINGECKO_SIMPLE_PRICE_URL,
+        params=params,
+        timeout=timeout_seconds,
+    )
+    response.raise_for_status()
+
+    data = response.json()
+    if not isinstance(data, dict) or not data:
+        raise ValueError("data cannot be empty")
+    return data
