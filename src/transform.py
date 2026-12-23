@@ -1,10 +1,8 @@
 from datetime import datetime, timezone
 from typing import Any
 import pandas as pd
-from fontTools.varLib.instancer import instantiateItemVariationStore
-from numpy.f2py.crackfortran import previous_context
 
-DEFAULS_ASSETS: dict[Any, Any] = {
+DEFAULT_ASSETS: dict[Any, Any] = {
     "bitcoin": "BTC",
     "ethereum": "ETH",
     "solana": "SOL",
@@ -24,7 +22,7 @@ def transform_prices(
     if not isinstance(payload, dict) or not payload:
         raise ValueError("payload cannot be empty")
 
-    mapping = assets_map if assets_map else DEFAULS_ASSETS
+    mapping = assets_map if assets_map else DEFAULT_ASSETS
     quote = quote_cur.lower()
     current_ts = now_ts if now_ts is not None else datetime.now(timezone.utc).timestamp()
 
@@ -69,7 +67,7 @@ def transform_prices(
             {
                 "asset_id": asset_id,
                 "symbol": symbol,
-                "quote_currency": quote.upper(),
+                "quote_cur": quote.upper(),
                 "price": round(price, 8),
                 "price_date": price_dt.strftime("%Y-%m-%d"),
                 "updated_at_utc": price_dt.isoformat(),

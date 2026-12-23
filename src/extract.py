@@ -3,8 +3,16 @@ import requests
 
 COINGECKO_SIMPLE_PRICE_URL = "https://api.coingecko.com/api/v3/simple/price"
 
+DEFAULT_ASSETS: dict[Any, Any] = {
+    "bitcoin": "BTC",
+    "ethereum": "ETH",
+    "solana": "SOL",
+    "usdt": "USDT",
+    "gram": "GRAM",
+}
+
 def fetch_prices(
-        asset_ids: List[str],
+        asset_ids: list[str],
         vs_currency: str = "usd",
         timeout_seconds: int = 10,
 ) -> dict[str, Any]:

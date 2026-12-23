@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: currency_etl
+      POSTGRES_USER: etl
+      POSTGRES_PASSWORD: password
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init_tables.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+  airflow:
+    image: apache/airflow:3.4.1
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PYTHONPATH: /opt/airflow
+    volumes:
+      - airflow_data:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+      - ./src:/opt/airflow/src:ro
+volumes:
+  postgres_data:
+  airflow_data:
