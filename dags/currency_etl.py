@@ -7,6 +7,9 @@ from airflow.sdk import Connection, dag, task
 from src.extract import fetch_prices
 from src.transform import transform_prices
 from src.load import load_prices
+from src.assets import DEFAULT_ASSETS
+
+QUOTE = "usd"
 
 @dag(
     schedule="0 0 * * *",
@@ -16,14 +19,14 @@ from src.load import load_prices
 def currency_etl():
     @task
     def extract():
-        return fetch_prices(["bitcoin"], vs_currency="usd")
+        return fetch_prices(list(DEFAULT_ASSETS), vs_currency=QUOTE)
 
     @task
     def transform(payload):
         df = transform_prices(
             payload,
-            quote_cur="usd",
-            assets_map={"bitcoin": "BTC"},
+            quote_cur=QUOTE,
+            assets_map=DEFAULT_ASSETS,
         )
         return df.to_dict(orient="records")
 

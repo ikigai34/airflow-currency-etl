@@ -1,15 +1,9 @@
 from typing import Any
 import requests
 
+from src.assets import DEFAULT_ASSETS
 COINGECKO_SIMPLE_PRICE_URL = "https://api.coingecko.com/api/v3/simple/price"
 
-DEFAULT_ASSETS: dict[Any, Any] = {
-    "bitcoin": "BTC",
-    "ethereum": "ETH",
-    "solana": "SOL",
-    "usdt": "USDT",
-    "gram": "GRAM",
-}
 
 def fetch_prices(
         asset_ids: list[str],

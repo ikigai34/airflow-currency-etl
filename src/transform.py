@@ -2,13 +2,7 @@ from datetime import datetime, timezone
 from typing import Any
 import pandas as pd
 
-DEFAULT_ASSETS: dict[Any, Any] = {
-    "bitcoin": "BTC",
-    "ethereum": "ETH",
-    "solana": "SOL",
-    "usdt": "USDT",
-    "gram": "GRAM",
-}
+from src.assets import DEFAULT_ASSETS
 
 def transform_prices(
     payload: dict[str, Any],
