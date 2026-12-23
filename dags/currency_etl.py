@@ -1,12 +1,18 @@
+from contextlib import closing
+
+import pendulum
 import psycopg2
 from airflow.sdk import Connection, dag, task
-from contextlib import closing
 
 from src.extract import fetch_prices
 from src.transform import transform_prices
 from src.load import load_prices
 
-@dag(schedule=None)
+@dag(
+    schedule="0 0 * * *",
+    start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
+    catchup=False,
+)
 def currency_etl():
     @task
     def extract():
